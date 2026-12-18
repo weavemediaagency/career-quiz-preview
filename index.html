@@ -142,6 +142,7 @@
 #pcq .next{text-align:left}
 #pcq .next p{max-width:36em;margin-bottom:28px;font-size:18px}
 #pcq .next .row{display:flex;gap:14px;flex-wrap:wrap}
+#pcq .next .or{margin:34px 0 14px;font-size:16.5px;color:#3E5873}
 #pcq .small{font-size:14.5px;color:#3E5873;margin-top:44px;display:grid;gap:8px;max-width:60em}
 #pcq .small button{justify-self:start;text-decoration:underline;text-underline-offset:4px;padding:8px 0;color:var(--navy);font-size:16px}
 
@@ -6628,7 +6629,7 @@ window.QUIZ = {
 <script>(function () {
   var Q = window.QUIZ, ROLES = window.ROLES, E = window.ENGINE, IMG = window.PCQ_IMG || {};
   var root = document.getElementById("pcq");
-  var LINKS = { report: "https://go.pharmacycareercoach.com/pivot-report", call: "https://go.pharmacycareercoach.com/" };
+  var LINKS = { call: "https://calendly.com/pharmacy-coaching/job-search-career-discovery-session-website", report: "https://go.pharmacycareercoach.com/pivot-report", audit: "https://go.pharmacycareercoach.com/resume-audit" };
   var KEY = "pcq-v1";
   E.prepare(ROLES, Q);
   var picks = [], step = -1, who = "";
@@ -6779,7 +6780,7 @@ window.QUIZ = {
       '<section class="because"><div class="wrap"><div><h2>Why it fits you</h2>' + list(why, "why") + '</div><img src="' + img("relaxed") + '" alt=""></div></section>' +
       '<section class="white"><div class="wrap"><div class="two"><div><h2>What you’d do all day</h2>' + list(r.day) + also(r) + "</div><div><h2>The practical part</h2>" + facts(r) + '</div></div><div class="honest"><div><h3>The honest part</h3>' + list(r.tough) + "</div><div><h3>How pharmacists get in</h3><p>" + esc(r.entry) + "</p><h3 class=\"gap\">Your first step this month</h3><p>" + esc(r.first) + "</p></div></div></div></section>" +
       '<section class="refills" id="pcq-refills"><div class="wrap">' + (who ? refills(res.slice(1)) : gate()) + "</div></section>" +
-      '<section class="next"><div class="wrap"><h2>Want to know how to get there?</h2><p>The free Pivot Report looks at your own background and shows how it lines up with your next role. For pharmacists in the US and Canada.</p><div class="row"><a class="btn" href="' + LINKS.report + '" target="_blank" rel="noopener">Get my free Pivot Report</a><a class="btn line" href="' + LINKS.call + '" target="_blank" rel="noopener">Book a free strategy call</a></div><div class="small"><p>This quiz is a fun starting point, not a promise of a job or a salary. Pay varies by state, employer and experience. Pay figures come from public job posts and surveys checked in December 2026.</p><button data-go="again">Take the quiz again</button></div></div></section>', keep ? null : "h1");
+      '<section class="next"><div class="wrap"><h2>Want help getting there?</h2><p>Book a free strategy call with Pharmacy Career Coach. Bring your quiz result and talk through your next step toward this role.</p><div class="row"><a class="btn" href="' + LINKS.call + '" target="_blank" rel="noopener">Book my free strategy call</a></div><p class="or">Not ready to talk yet? Start with one of these.</p><div class="row"><a class="btn line" href="' + LINKS.report + '" target="_blank" rel="noopener">Get my free Pivot Report</a><a class="btn line" href="' + LINKS.audit + '" target="_blank" rel="noopener">Get my free Resume Audit</a></div><div class="small"><p>This quiz is a fun starting point, not a promise of a job or a salary. Pay varies by state, employer and experience. Pay figures come from public job posts and surveys checked in December 2026.</p><button data-go="again">Take the quiz again</button></div></div></section>', keep ? null : "h1");
     if (keep) { window.scrollTo(0, y); var h = root.querySelector("#pcq-refills h2"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); h.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); }
   }
   function gate() {
